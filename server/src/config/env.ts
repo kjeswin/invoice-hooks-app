@@ -12,7 +12,7 @@ const number = (value: string | undefined, fallback: number) => {
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   port: number(process.env.PORT, 4000),
-  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173").split(","),
+  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:8080").split(","),
   dbClient: (process.env.DB_CLIENT ?? "memory").toLowerCase(),
   dbConnectionString: process.env.DB_CONNECTION_STRING ?? "",
   mongoUri: process.env.MONGO_URI ?? "",
