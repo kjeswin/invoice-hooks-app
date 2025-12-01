@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      CORS_ORIGINS: "http://localhost:3000,http://localhost:5173"
+      DB_CLIENT: memory
+      ENABLE_SEED: "true"
+    volumes:
+      - ./plugins:/app/plugins
+      - ./server/src:/app/server/src
+    command: node server/dist/index.js
+
+  frontend:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./client/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - app
+
+  # Optional: PostgreSQL database (uncomment to use)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: invoices
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+  # Optional: MongoDB (uncomment to use)
+  # mongo:
+  #   image: mongo:6-alpine
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: admin
+  #     MONGO_INITDB_ROOT_PASSWORD: password
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongo_data:/data/db
+
+# volumes:
+#   postgres_data:
+#   mongo_data:

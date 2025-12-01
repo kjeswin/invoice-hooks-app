@@ -1,0 +1,28 @@
+{
+  "name": "invoice-hooks-app",
+  "version": "1.0.0",
+  "description": "Sample invoicing stack with hook-enabled UI, BLL, and DAL",
+  "private": true,
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:server dev:client",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm-run-all build:server build:client",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "serve:server": "node server/dist/bundle.js",
+    "serve:client": "node scripts/serve-client.js",
+    "serve:dist": "npm run build && npm run bundle:server && npm run obfuscate:inplace && npm run obfuscate:client && npm-run-all --parallel serve:server serve:client",
+    "test:dist": "npm run serve:dist",
+    "lint": "npm --prefix server run lint",
+    "obfuscate:server": "npx javascript-obfuscator server/dist --output server-obfuscated --compact true --self-defending true --control-flow-flattening true --dead-code-injection true --string-array true --string-array-encoding base64 --string-array-threshold 0.75",
+    "obfuscate:inplace": "node scripts/obfuscate-inplace.js",
+    "obfuscate:client": "node scripts/obfuscate-client.js",
+    "bundle:server": "node scripts/bundle-server.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "javascript-obfuscator": "^4.0.0",
+    "npm-run-all": "^4.1.5"
+  }
+}
